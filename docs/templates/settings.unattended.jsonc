@@ -7,21 +7,18 @@
 // hard context limits mid-arc. Make it standard for any repo running hands-off.
 {
   "env": {
-    // Fire auto-compact earlier (main + subagents) so a long run never wall-clocks into a hard
-    // context limit mid-arc. 50 = compact at 50% capacity; leaves room for reasoning + recovery
-    // (see .claude/rules/context-management.md, the 40-60% target). The model cannot self-trigger
-    // /compact — this env var is how you make compaction happen unattended.
+    // Fire auto-compact at a fixed token count (main + subagents) so a long run never wall-clocks
+    // into a hard context limit mid-arc. 200000 = compact once about 200K tokens are in context
+    // (minimum 100000, capped at the model's window). The model cannot self-trigger /compact —
+    // this env var is how you make compaction happen unattended.
     //
-    // Reading the statusline with this set: a "free %" figure is a COUNTDOWN TO AUTO-COMPACTION, not to
-    // the hard context limit. At 50, ~0% "free" means the window is ~50% used and compaction is at its
-    // threshold — by design here, not an error. (/context shows the other denominator: fraction of the
-    // full window used.)
+    // Do NOT also set CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: it is a percentage OF this window, so 200000
+    // with 50 compacts at about 100K and thrashes. One knob. Removing a variable from settings does
+    // not unset it in a running session; restart.
     //
-    // Threshold tradeoff: 50 is aggressive — it fires often and can fire mid-task. ~65-70 gives more
-    // runway while still leaving recovery room. Tune per repo, and lean on milestone-flushing (the
-    // durable ledger) so the exact trigger point matters less. Subagent your discovery FIRST — the
-    // biggest lever, and it pushes the trigger point out on its own.
-    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "50"
+    // Subagent your discovery FIRST — the biggest lever, and it pushes the trigger point out on its
+    // own. Lean on milestone-flushing (the durable ledger) so the exact trigger point matters less.
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000"
   },
 
   "hooks": {
