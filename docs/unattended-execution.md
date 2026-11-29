@@ -297,7 +297,9 @@ See the shared [`context-management`](https://github.com/qte77/claude-code-plugi
 target and the ACE-FCA quality equation. Unattended-specific:
 
 - **Configure compaction, do not just intend it.** The model cannot self-trigger `/compact`. Set
-  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` (e.g. `50`) to fire auto-compact earlier (main + subagents) and a
+  `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (e.g. `200000` tokens; never together with
+  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`, a percentage of that window) to fire auto-compact earlier
+  (main + subagents) and a
   `SessionStart:compact` hook that re-onboards the agent post-compaction (re-read the newest
   plan's opening status; keep conclusions, drop noise). Snippet:
   [`templates/settings.unattended.jsonc`](templates/settings.unattended.jsonc).

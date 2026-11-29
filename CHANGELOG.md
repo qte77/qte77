@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `.claude/settings.json` sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to `200000` instead of `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` `50`: the percentage applies to the auto-compact window, so with a 200K window set at user level the pair compacted at about 100K ([env vars](https://code.claude.com/docs/en/env-vars)).
 - `brand/DESIGN.md` (`data`, `data-dark`): the four chart colours are re-stepped so every pair is at
   least 20 CIEDE2000 apart in each scheme (smallest about 24; it was 10.8 light and 6.8 dark), still
   zero-blue and still clear of every variant accent. Light: positive `#284818`, caution `#a07010`,
