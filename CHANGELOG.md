@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `docs/lineage.md`, `assets/images/estate-lineage-{light,dark}.svg`: dated 2025-2026 lineage table and a theme-aware timeline diagram (`<picture>` with `prefers-color-scheme`), from the 2025 eval roots and the CABIO concept to the operating model.
+
 ### Removed
 
 - `.github/workflows/blog-post-workflow.yml`: the weekly `schedule` trigger is commented out (five
