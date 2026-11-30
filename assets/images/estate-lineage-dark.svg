@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 824" width="1260" height="824" role="img" aria-labelledby="t d">
 <title id="t">qte77 estate lineage, 2025 to 2026</title>
-<desc id="d">Left-to-right timeline in five lanes (eval/research, spec/context engineering, plugins/loops, orchestrators/fetchers, steering) from the January 2025 eval repos through the CABIO concept (2025-07-07) and RAPID-spec-forge (2026-02-26), claude-code-plugins and ralph, the polyforge, office-forge and polyfetch repos, to the qte77 operating model. Dashed outlines mark archived repos. Dates are repo creation dates unless stated.</desc>
+<desc id="d">Left-to-right timeline in five lanes (eval/research, spec/context engineering, plugins/loops, orchestrators/fetchers, steering) from the January 2025 eval repos through the CABIO concept (2025-07-07) and RAPID-spec-forge-legacy (created 2026-02-26 as CABIO-test), claude-code-plugins and ralph-loop-cc-tdd-wt-vibe-kanban-template, the polyforge-orchestrator, office-forge-orchestrator, doc-pipeline-engine and polyfetch-scrape repos, to the qte77 operating model. Dashed outlines mark archived repos. Dates are repo creation dates unless stated.</desc>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}.t{font-size:11px;fill:#e6edf3}.m{font-size:10px;fill:#9198a1}.h{font-size:11px;font-weight:700;fill:#e6edf3}.l{font-size:12px;font-weight:700;fill:#e6edf3}</style>
 <defs><marker id="a0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" fill="#9198a1"/></marker></defs>
 <rect width="1260" height="824" fill="#0d1117"/>
@@ -84,8 +84,8 @@
 <text x="757.3333333333334" y="293" class="m">2026-02-26</text><text x="829.3333333333334" y="293" class="t">RAPID-spec-forge-legacy</text>
 <rect x="386.0" y="386" width="187" height="32" rx="5" fill="#0d1117" stroke="#3fb950" stroke-width="1.4"/>
 <text x="396.0" y="407" class="m">2025-05-25</text><text x="468.0" y="407" class="t">gha-ai-changelog</text>
-<rect x="696.6666666666666" y="386" width="204" height="48" rx="5" fill="#0d1117" stroke="#3fb950" stroke-width="1.4"/>
-<text x="706.6666666666666" y="407" class="m">2026-01-18</text><text x="778.6666666666666" y="407" class="t">ralph-loop template</text>
+<rect x="696.6666666666666" y="386" width="330" height="48" rx="5" fill="#0d1117" stroke="#3fb950" stroke-width="1.4"/>
+<text x="706.6666666666666" y="407" class="m">2026-01-18</text><text x="778.6666666666666" y="407" class="t">ralph-loop-cc-tdd-wt-vibe-kanban-template</text>
 <text x="706.6666666666666" y="423" class="m">2026-02-22</text><text x="778.6666666666666" y="423" class="t">claude-code-plugins</text>
 <rect x="775.3333333333334" y="520" width="238" height="80" rx="5" fill="#0d1117" stroke="#f0883e" stroke-width="1.4"/>
 <text x="785.3333333333334" y="541" class="m">2026-03-17</text><text x="857.3333333333334" y="541" class="t">polyforge-orchestrator</text>
