@@ -61,7 +61,7 @@
 <circle cx="934.7" cy="642" r="4.5" fill="#f778ba" stroke="#f778ba" stroke-width="2"/>
 <path d="M738,276 L745,276" fill="none" stroke="#9198a1" stroke-width="1.4" marker-end="url(#a0)"/>
 <path d="M783,300 L783,384" fill="none" stroke="#9198a1" stroke-width="1.4" marker-end="url(#a0)"/>
-<path d="M974,276 L988,276 L988,518" fill="none" stroke="#9198a1" stroke-width="1.4" marker-end="url(#a0)"/>
+<path d="M974,276 L1040,276 L1040,506 L988,506 L988,518" fill="none" stroke="#9198a1" stroke-width="1.4" marker-end="url(#a0)"/>
 <path d="M949,600 L949,652" fill="none" stroke="#9198a1" stroke-width="1.4" marker-end="url(#a0)"/>
 <rect x="194.0" y="118" width="216" height="96" rx="5" fill="#0d1117" stroke="#58a6ff" stroke-width="1.4" stroke-dasharray="5 3"/>
 <text x="204.0" y="135" class="h">2025 eval roots</text>
