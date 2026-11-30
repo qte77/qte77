@@ -57,8 +57,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `.github/dependabot.yml`: weekly Dependabot version updates for GitHub Actions (one grouped PR)
-  with a 7-day cooldown; the `qte77/.github` `lint-md-links.yml` pin is listed in `cooldown.exclude`
-  (pilot; effect on reusable-workflow pins unverified)
+  with a 7-day cooldown. The `qte77/.github` `lint-md-links.yml` pin is listed in `cooldown.exclude`
+  so a new qte77/.github Release does not hold that bump back
 - Tests workflow (`.github/workflows/tests.yml`) running `python3 -m unittest discover -s tests` on pull requests
   to `main` and on demand; stock runner Python, no installs; relies on the runner's system PyYAML
   (`test_brand_contrast.py` loads `brand/scripts/gen_vscode_theme.py`, which imports `yaml`).
