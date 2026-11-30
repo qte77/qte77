@@ -222,6 +222,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `docs/unattended-execution.md`: removed the second copy of the Cloud offload section. #205 and
+  #217 both added it on 2026-11-02, so its first 45 lines appeared twice. The first copy and its
+  "Cloud sessions: observed mechanics" subsection stay. This fixes markdownlint MD024 (duplicate
+  heading).
 - Docs drift: the README What bullets link claude-code-plugins (the shared kernel) and
   qte77/.github; the Refs line keeps only the link to the agent-native surface,
   and the reason moves to `brand/ui-kit/DISCOVERABILITY.md`. CONTRIBUTING no longer says "no test
