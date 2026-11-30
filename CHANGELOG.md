@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Re-pinned the qte77/.github reusable workflow `lint-actions.yml` from v0.1.2 to the v0.1.3 tag commit: the called workflow is unchanged; the re-pin keeps every caller on one tag
 - `.claude/settings.json` sets `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to `200000` instead of `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` `50`: the percentage applies to the auto-compact window, so with a 200K window set at user level the pair compacted at about 100K ([env vars](https://code.claude.com/docs/en/env-vars)).
 - `brand/DESIGN.md` (`data`, `data-dark`): the four chart colours are re-stepped so every pair is at
   least 20 CIEDE2000 apart in each scheme (smallest about 24; it was 10.8 light and 6.8 dark), still
