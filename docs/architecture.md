@@ -50,3 +50,5 @@ The agents, engines, and humans that make up the estate — and where to start �
 See also: [cto-handbook-mapping.md](cto-handbook-mapping.md) — an external engineering-leadership reference (Startup CTO Handbook) mapped onto this operating model and roadmap.
 
 See also: [operating-model.md](operating-model.md) — the steer-top / trace-bottom operating-model concept, its adversarial de-risking, and the decision to ship a single eval-before-work gate rather than the full spine.
+
+See also: [estate-standards.md](estate-standards.md) — the target state for repo governance and CI across the estate: actions policy, pins, Dependabot, required checks, signing, permissions, review and merge.

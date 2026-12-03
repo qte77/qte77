@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `docs/estate-standards.md`: the target state for repo governance and CI across the estate (actions policy, SHA pins, Dependabot, required checks, signed commits, permissions, review and merge), with the two single-maintainer review questions as open owner decisions; linked from `docs/architecture.md` and the README (#222).
 - `docs/lineage.md`, `assets/images/estate-lineage-{light,dark}.svg`: dated 2025-2026 lineage table and a theme-aware timeline diagram (`<picture>` with `prefers-color-scheme`), from the 2025 eval roots and the CABIO concept to the operating model.
 
 ### Removed
