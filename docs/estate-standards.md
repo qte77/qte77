@@ -8,7 +8,8 @@ which repos are there yet. The code-quality baseline (lint, types, scanners) is 
 
 - Allowed actions: "Allow actions created by GitHub", "Allow actions by Marketplace verified creators", and the
   owner's own actions and reusable workflows (`qte77/*`) under "Allow or block specified actions and reusable
-  workflows". A caller's allow-list also names the actions used inside the reusable workflows it calls.
+  workflows". GitHub's docs do not say whose allow-list governs the actions inside a called reusable workflow, so
+  as a practice a caller lists those actions too.
 - Every `uses:` reference is pinned to a full 40-character commit SHA, with a comment naming the version of that
   commit (`@<sha>  # v4.39.3`). The comment must match the commit; a tag name from another release line, or a
   bundle tag in place of a version, does not count. A `ref:` input that checks out another repo is pinned the
@@ -20,7 +21,8 @@ Settings names as on GitHub's
 
 ## Dependabot
 
-- Version updates are grouped per ecosystem: one PR per ecosystem per run, not one per dependency.
+- Version updates are grouped with `groups` rules per ecosystem, so matching dependencies share one PR;
+  a dependency no rule matches still gets its own PR.
 - No `cooldown` key unless a repo needs a longer wait. GitHub then applies its default cooldown of 3 days to
   version updates; security updates are not delayed
   ([options reference](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference)).
@@ -34,13 +36,15 @@ Settings names as on GitHub's
 - A check goes into a ruleset only once it reports on the repo's recent PRs (CodeFactor has to be enabled for the
   repo first). A required check that never reports blocks merge and auto-merge for good, and with no bypass there
   is no way past it. Details and recovery:
-  [ci-status-checks.md](https://github.com/qte77/claude-code-plugins/blob/main/.claude/rules/ci-status-checks.md).
+  [ci-status-checks.md](https://github.com/qte77/claude-code-plugins/blob/main/.claude/rules/ci-status-checks.md)
+  (added in [claude-code-plugins#287](https://github.com/qte77/claude-code-plugins/pull/287)).
 
 ## Signed commits
 
 Every commit is signed, human, agent and bot alike ([gpg-signing.md](gpg-signing.md)). A workflow that commits
-does so through the GitHub API instead of `git push` from the runner, so GitHub signs the commit; confirm the
-result shows as Verified before relying on it.
+does so through the GitHub API (for example the GraphQL `createCommitOnBranch` mutation) instead of `git push`
+from the runner. API commits have shown as Verified in this estate, but GitHub documents automatic signing only
+for commits made in the web interface, so confirm the result shows as Verified before relying on it.
 
 ## Permissions and secrets
 
@@ -65,8 +69,9 @@ Both come from running the estate with a single maintainer.
    maintainer opened the PR. Options: rely on the tier-3 review above as the second reviewer, or add a second
    account or app whose approval satisfies the rule.
 2. **`require_extra_approval_for_unattributed_changes`.** With this ruleset setting on and one maintainer, a PR
-   with agent co-authored commits waits for an approval nobody can give
-   ([office-forge-orchestrator#43](https://github.com/qte77/office-forge-orchestrator/issues/43)). The standard has
+   with agent co-authored commits was observed to wait for an approval nobody can give
+   ([office-forge-orchestrator#43](https://github.com/qte77/office-forge-orchestrator/issues/43)). That is the
+   estate's observation, not GitHub's definition of the setting. The standard has
    to say either that the setting is off estate-wide, or which second reviewer satisfies it. Tied to decision 1.
 
 Recommended default for both, pending the owner's decision: the setting is off and the tier-3 review stands in
