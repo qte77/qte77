@@ -8,23 +8,23 @@ always-loaded shared [`unattended-execution`](https://github.com/qte77/claude-co
 
 ## Multi-Repo Agent Architecture
 
-CC agents load context from the repo they run in — CLAUDE.md, settings, rules, hooks,
+CC agents load context from the repo they run in — AGENTS.md, settings, rules, hooks,
 and plugins are per-repo. Cross-repo work requires separate sessions.
 
 ```text
 Orchestrator (polyforge)
 │
-├─ spawns agent in repo-A/    → loads repo-A/.claude/*, CLAUDE.md, hooks
-├─ spawns agent in repo-B/    → loads repo-B/.claude/*, CLAUDE.md, hooks
-└─ spawns agent in repo-C/    → loads repo-C/.claude/*, CLAUDE.md, hooks
+├─ spawns agent in repo-A/    → loads repo-A/.claude/*, AGENTS.md, hooks
+├─ spawns agent in repo-B/    → loads repo-B/.claude/*, AGENTS.md, hooks
+└─ spawns agent in repo-C/    → loads repo-C/.claude/*, AGENTS.md, hooks
     │
     ├─ agents can READ files across repos (additionalDirectories)
-    └─ agents do NOT get other repos' CLAUDE.md, rules, hooks, or plugins
+    └─ agents do NOT get other repos' AGENTS.md, rules, hooks, or plugins
 ```
 
 **Constraints:**
 
-- Per-repo session = full project context (CLAUDE.md, hooks, plugins fire correctly)
+- Per-repo session = full project context (AGENTS.md, hooks, plugins fire correctly)
 - Single session with `additionalDirectories` = only main repo's context loads
 - Subagents inherit parent's context, not the target repo's
 
@@ -62,7 +62,7 @@ See [`AGENTS.md` § Task-tracking authority](../AGENTS.md#task-tracking-authorit
 **Design implications:**
 
 - Prompt templates are the primary cross-repo context injection mechanism
-- Per-repo CLAUDE.md stays lean (repo-specific only, not orchestration-level)
+- Per-repo AGENTS.md stays lean (repo-specific only, not orchestration-level)
 - Compound learnings hub (ai-agents-research) is the shared state store
 - `learnings_sync` bridges local CC session data to the git-committed hub
 - Results aggregate via git, not shared memory

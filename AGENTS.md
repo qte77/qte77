@@ -107,8 +107,8 @@ this section is policy only, per the META → MECHANISM authority split.
 
 - **Plumbing** (PRs, branches, merges, status checks, metadata) — use CLI-only
   tools (`gh`, `git`). Never `Read` a sibling repo's file from the
-  orchestrator session; the implicit `CLAUDE.md` cascade fires on `Read`, not
-  on shell ops, and cross-repo reads silently pull in the sibling's rules.
+  orchestrator session; the implicit instruction-file cascade (`CLAUDE.md`, or
+  `AGENTS.md` where a directory has no `CLAUDE.md`) fires on `Read`, not on shell ops, and cross-repo reads silently pull in the sibling's rules.
 - **Content editing** (changes to a sibling repo's files) — open a dedicated
   Claude Code session inside the target repo, **or** delegate to a subagent in
   a nested worktree. Never edit child-repo files directly from the parent
@@ -116,8 +116,8 @@ this section is policy only, per the META → MECHANISM authority split.
 
 **Cascade discipline:**
 
-Never run with implicit `CLAUDE.md` cascade enabled when orchestrating across
-repos. Use polyforge presets or `--bare` to dial cascade behavior explicitly.
+Never run with the implicit instruction-file (`CLAUDE.md` / `AGENTS.md`) cascade
+enabled when orchestrating across repos. Use polyforge presets or `--bare` to dial cascade behavior explicitly.
 The mechanism doc carries the flag tables, recipes, and the
 `--bare` dial-not-a-switch model.
 

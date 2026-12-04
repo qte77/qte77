@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- `CLAUDE.md` (a symlink to `AGENTS.md`): this repo is `AGENTS.md`-only, which Claude Code reads directly from v2.1.277 (#190).
 - `.github/workflows/blog-post-workflow.yml`: the weekly `schedule` trigger is commented out (five
   scheduled runs in a row failed and there is no post to publish); `workflow_dispatch` stays.
 - `.claude/settings.json`: the `ANTHROPIC_DEFAULT_OPUS_MODEL` (`claude-fable-5-1`) and `ANTHROPIC_DEFAULT_SONNET_MODEL`
@@ -26,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `docs/doc-structure.md` § Document hierarchy: the canon is now `AGENTS.md` only, with no `CLAUDE.md` copy, symlink or import, plus the caveats from the Claude Code docs (a `CLAUDE.md` on the path wins, version and Bedrock limits, `InstructionsLoaded`, `--add-dir`). `AGENTS.md`, `CONTRIBUTING.md`, its template and `docs/project-workflows.md` no longer say `CLAUDE.md` loads the instructions (#190).
 - `docs/lineage.md` and `assets/images/estate-lineage-{light,dark}.svg` name repos by their full qte77 names (e.g.
   `ralph-loop-cc-tdd-wt-vibe-kanban-template`, `office-forge-orchestrator`, `doc-pipeline-engine`) in the
   diagram label, its description and the alt text, and link the `research-ralphy` and `learnings-ralphy` offspring. The connector from RAPID-spec-forge-legacy to the

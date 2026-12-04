@@ -79,7 +79,21 @@ One audience per file; no duplication.
 | `README.md` | users / evaluators | this contract |
 | `CONTRIBUTING.md` | contributors | commands, conventions, the `## Documentation hierarchy` + `## Releasing` statements |
 | `AGENTS.md` | AI agents | behavioural rules, decision framework |
-| `CLAUDE.md` | Claude Code loader | a pointer to `AGENTS.md` (symlink or one-line `@AGENTS.md` import) — never a copy |
+
+**`AGENTS.md` only, no `CLAUDE.md`.** A repo keeps its agent instructions in `AGENTS.md` and has no `CLAUDE.md`:
+no copy, no symlink, no one-line `@AGENTS.md` import. Claude Code v2.1.277 and later reads `AGENTS.md` directly.
+Caveats, from the [Claude Code memory docs](https://code.claude.com/docs/en/memory#agents-md):
+
+- A `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or any directory above it makes
+  Claude Code read that file instead of `AGENTS.md`, so a stray one higher up the tree breaks this silently.
+  `~/.claude/CLAUDE.md` and `.claude/rules/` don't count; they load alongside `AGENTS.md`.
+- Sessions before v2.1.277, sessions before v2.1.281 on Amazon Bedrock or with telemetry disabled, and sessions with
+  the built-in AGENTS.md plugin turned off read `CLAUDE.md` only.
+- `InstructionsLoaded` hooks don't fire for an `AGENTS.md` read this way.
+- A directory added with `--add-dir` while `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD` is set loads its `CLAUDE.md`
+  but not its `AGENTS.md`, which matters for cross-repo sessions.
+- Check: `/memory` lists the `AGENTS.md` path (v2.1.280 and later), and an interactive session shows a line such as
+  `no CLAUDE.md found; AGENTS.md loaded: …`.
 
 ## Persona tracks
 
@@ -90,7 +104,7 @@ re-derive its content elsewhere:
 | --- | --- | --- |
 | User / evaluator | `README.md` | what it does, the quickstart, why it exists |
 | Contributor | `CONTRIBUTING.md` | workflow, commands, conventions, releasing |
-| AI agent | `AGENTS.md` (`CLAUDE.md` loads it) | behavioural rules, decision framework |
+| AI agent | `AGENTS.md` | behavioural rules, decision framework |
 
 **CONTRIBUTING is not a quickstart.** The README's `## How` section *is* the
 quickstart — the minimal run example a user or evaluator needs. `CONTRIBUTING.md`
