@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - `CLAUDE.md` (a symlink to `AGENTS.md`): this repo is `AGENTS.md`-only, which Claude Code reads directly from v2.1.277 (#190).
+- `AGENT_REQUESTS.md` (it had no active requests): escalation now goes through GitHub Issues. `AGENTS.md` § Escalation says how each run type escalates, and a non-interactive agent never opens issues itself (#218).
 - `.github/workflows/blog-post-workflow.yml`: the weekly `schedule` trigger is commented out (five
   scheduled runs in a row failed and there is no post to publish); `workflow_dispatch` stays.
 - `.claude/settings.json`: the `ANTHROPIC_DEFAULT_OPUS_MODEL` (`claude-fable-5-1`) and `ANTHROPIC_DEFAULT_SONNET_MODEL`
