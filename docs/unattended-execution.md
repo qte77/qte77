@@ -346,9 +346,9 @@ neutrally and keep the exact invocation in private notes.
   permissions are not granted, and a change applies to new codespaces only
   ([docs](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-repository-access-for-your-codespaces)).
 - **Personal token.** Replace a broad stored OAuth or classic login with a fine-grained personal access
-  token: one resource owner, only the repositories agents work in, an expiry. `gh` favours `GH_TOKEN` over
-  the stored login for fine-grained tokens ([`gh auth login`](https://cli.github.com/manual/gh_auth_login)),
-  so pass it per command, not persistently. GitHub lists gaps such as Packages, the Checks API and
+  token: one resource owner, only the repositories agents work in, an expiry. `gh auth login` advises
+  `GH_TOKEN` for fine-grained tokens ([manual](https://cli.github.com/manual/gh_auth_login)); pass it per
+  command, not persistently. GitHub lists gaps such as Packages, the Checks API and
   user-owned Projects
   ([docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)).
   Setup, permission set, storage and rotation:
@@ -358,14 +358,13 @@ neutrally and keep the exact invocation in private notes.
   and set the repository default to read-only (Settings, Actions, Workflow permissions: restricted gives read
   on `contents` and `packages`;
   [docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)).
-- **When `GITHUB_TOKEN` is not enough** (writing to another repo, or opening a PR whose CI must start: events
-  it triggers do not create new workflow runs apart from `workflow_dispatch` and `repository_dispatch`,
+- **When `GITHUB_TOKEN` is not enough** (writing to another repo, or opening a PR whose CI must run
+  unattended: events it triggers create no new workflow runs except `workflow_dispatch` and
+  `repository_dispatch`, and the `pull_request` runs of a PR it opens wait for approval,
   [docs](https://docs.github.com/en/actions/concepts/security/github_token)): mint a GitHub App installation
-  token per run with [`actions/create-github-app-token`](https://github.com/actions/create-github-app-token).
-  Install the App only on the repositories that need it, set `permission-*` inputs explicitly (omitted, the
-  token inherits all of the installation's permissions) and scope `repositories`. The token expires after 1
-  hour. The client ID can be a variable, the private key a secret. Precedent: the `bump-version.yml` workflow
-  in `qte77/.github`.
+  token per run; setup in
+  [pat-scoping.md § Least-privilege setup](https://github.com/qte77/polyforge-orchestrator/blob/main/docs/pat-scoping.md#least-privilege-setup).
+  Precedent: the `bump-version.yml` workflow in `qte77/.github`.
 - **Last resort in CI:** a fine-grained token for one repository, minimal permissions, an expiry, stored as a
   repository secret. Never print, commit or paste a token value; rotate before expiry.
 
