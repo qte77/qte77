@@ -91,7 +91,7 @@ is session-scoped (`/clear` removes it). General mechanics and failure modes:
 - **Evidence in the transcript.** The evaluator does not run commands or read files, so the final turn
   prints the Backlog lines still unchecked and `gh pr view <N> --json state,statusCheckRollup` for each
   PR.
-- **Constraints**: decide-by-default (park decisions, don't ask); never `--admin`, never relax branch
+- **Constraints**: decide-by-default (park decisions, don't ask); never bypass branch protection, never relax branch
   protection; add a turn bound.
 - **Run it in auto mode** (`/goal` does not change permission mode); headless:
   `claude -p "/goal …" --permission-mode auto --permission-prompts none --output-format stream-json --verbose`.
@@ -117,7 +117,7 @@ is session-scoped (`/clear` removes it). General mechanics and failure modes:
 its done-when verified, and its PR (if any) open with the repo gate green. Prove it in
 your final turn by printing the Backlog lines still unchecked and
 `gh pr view <N> --json state,statusCheckRollup` for each PR. The Owner-gates section is
-out of scope. Decide by default and park decisions; never merge, never use --admin.
+out of scope. Decide by default and park decisions; never merge, never bypass branch protection.
 Or stop after 40 turns.
 ```
 
