@@ -91,7 +91,7 @@ is session-scoped (`/clear` removes it). General mechanics and failure modes:
 - **Evidence in the transcript.** The evaluator does not run commands or read files, so the final turn
   prints the Backlog lines still unchecked and `gh pr view <N> --json state,statusCheckRollup` for each
   PR.
-- **Constraints**: decide-by-default (park decisions, don't ask); never bypass branch protection, never relax branch
+- **Constraints**: decide-by-default (park decisions, don't ask); never bypass or relax branch
   protection; add a turn bound.
 - **Run it in auto mode** (`/goal` does not change permission mode); headless:
   `claude -p "/goal …" --permission-mode auto --permission-prompts none --output-format stream-json --verbose`.
@@ -329,6 +329,42 @@ rule, a decision to an ADR, the *why* into a commit body), then **prune** the ar
 arc's plan/findings, compress a bloated memory file to current state, drop stale session notes.
 Compression is the anti-graveyard quality gate: distil, do not accumulate. An arc that has shipped and
 been mined leaves durable value behind and takes its scaffolding with it.
+
+## Least-privilege tokens
+
+Credentials for agent sessions carry the least access that does the job, and expire. Owner rule: repo files
+never hold token values or operator commands (token-unsetting wrappers, bypass flags); describe such steps
+neutrally and keep the exact invocation in private notes.
+
+- **Env tokens win.** `gh` uses `GH_TOKEN`, then `GITHUB_TOKEN`, and an env token takes precedence over the
+  stored login ([`gh help environment`](https://cli.github.com/manual/gh_help_environment)). Do not map a
+  personal token into `GH_TOKEN` in a devcontainer; an expired one shadows a working login and writes 403 (see
+  [the unattended tax](#the-unattended-tax)). Keep the Codespace-issued `GITHUB_TOKEN`: git and the commit
+  signer use it.
+- **Codespace token.** It covers only the repository the codespace was opened from. Declare any extra
+  repository and permission under `customizations.codespaces.repositories` in `devcontainer.json`; unlisted
+  permissions are not granted, and a change applies to new codespaces only
+  ([docs](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-repository-access-for-your-codespaces)).
+- **Stored `gh` login.** Prefer a fine-grained personal access token over a broad OAuth or classic login: one
+  resource owner, only the repositories agents work in, an expiry. It reaches one user or organization, and
+  GitHub lists gaps such as Packages, the Checks API and user-owned Projects
+  ([docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)).
+  Permission set, storage and rotation: [pat-scoping.md](https://github.com/qte77/polyforge-orchestrator/blob/main/docs/pat-scoping.md).
+- **CI.** Set `permissions:` per workflow or job at the least required
+  ([docs](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication)),
+  and set the repository default to read-only (Settings, Actions, Workflow permissions: restricted gives read
+  on `contents` and `packages`;
+  [docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository)).
+- **When `GITHUB_TOKEN` is not enough** (writing to another repo, or opening a PR whose CI must start: events
+  it triggers do not create new workflow runs apart from `workflow_dispatch` and `repository_dispatch`,
+  [docs](https://docs.github.com/en/actions/concepts/security/github_token)): mint a GitHub App installation
+  token per run with [`actions/create-github-app-token`](https://github.com/actions/create-github-app-token).
+  Install the App only on the repositories that need it, set `permission-*` inputs explicitly (omitted, the
+  token inherits all of the installation's permissions) and scope `repositories`. The token expires after 1
+  hour. The client ID can be a variable, the private key a secret. Precedent: the `bump-version.yml` workflow
+  in `qte77/.github`.
+- **Last resort in CI:** a fine-grained token for one repository, minimal permissions, an expiry, stored as a
+  repository secret. Never print, commit or paste a token value; rotate before expiry.
 
 ## The unattended tax
 
