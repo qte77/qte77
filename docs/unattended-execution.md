@@ -337,19 +337,22 @@ never hold token values or operator commands (token-unsetting wrappers, bypass f
 neutrally and keep the exact invocation in private notes.
 
 - **Env tokens win.** `gh` uses `GH_TOKEN`, then `GITHUB_TOKEN`, and an env token takes precedence over the
-  stored login ([`gh help environment`](https://cli.github.com/manual/gh_help_environment)). Do not map a
-  personal token into `GH_TOKEN` in a devcontainer; an expired one shadows a working login and writes 403 (see
-  [the unattended tax](#the-unattended-tax)). Keep the Codespace-issued `GITHUB_TOKEN`: git and the commit
-  signer use it.
+  stored login ([`gh help environment`](https://cli.github.com/manual/gh_help_environment)). Never set
+  `GH_TOKEN` persistently (devcontainer or shell rc): an expired one shadows every other credential and
+  returns 403 (see [the unattended tax](#the-unattended-tax)). Keep the Codespace-issued `GITHUB_TOKEN`: git
+  and the commit signer use it.
 - **Codespace token.** It covers only the repository the codespace was opened from. Declare any extra
   repository and permission under `customizations.codespaces.repositories` in `devcontainer.json`; unlisted
   permissions are not granted, and a change applies to new codespaces only
   ([docs](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-repository-access-for-your-codespaces)).
-- **Stored `gh` login.** Prefer a fine-grained personal access token over a broad OAuth or classic login: one
-  resource owner, only the repositories agents work in, an expiry. It reaches one user or organization, and
-  GitHub lists gaps such as Packages, the Checks API and user-owned Projects
+- **Personal token.** Replace a broad stored OAuth or classic login with a fine-grained personal access
+  token: one resource owner, only the repositories agents work in, an expiry. `gh` favours `GH_TOKEN` over
+  the stored login for fine-grained tokens ([`gh auth login`](https://cli.github.com/manual/gh_auth_login)),
+  so pass it per command, not persistently. GitHub lists gaps such as Packages, the Checks API and
+  user-owned Projects
   ([docs](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)).
-  Permission set, storage and rotation: [pat-scoping.md](https://github.com/qte77/polyforge-orchestrator/blob/main/docs/pat-scoping.md).
+  Setup, permission set, storage and rotation:
+  [pat-scoping.md](https://github.com/qte77/polyforge-orchestrator/blob/main/docs/pat-scoping.md).
 - **CI.** Set `permissions:` per workflow or job at the least required
   ([docs](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication)),
   and set the repository default to read-only (Settings, Actions, Workflow permissions: restricted gives read
