@@ -60,7 +60,7 @@ description: Non-obvious patterns that prevent repeated mistakes across sprints
 
 - **Context**: A PR shows every check green but `mergeStateStatus: BLOCKED`.
 - **Problem**: A branch ruleset requires status checks by name. Some rulesets still require a context named `codefactor.io`, while CodeFactor now reports as a check run named `CodeFactor`, so the requirement can never be met (found 2026-10-29 in 5 of 26 rulesets with required checks).
-- **Solution**: Before re-running anything, compare the ruleset's required contexts (`gh api repos/<owner>/<repo>/rules/branches/<branch>`) with the check names on the PR. A mismatch is an owner fix to the ruleset; agents never edit rulesets and never merge past it with `--admin`.
+- **Solution**: Before re-running anything, compare the ruleset's required contexts (`gh api repos/<owner>/<repo>/rules/branches/<branch>`) with the check names on the PR. A mismatch is an owner fix to the ruleset; agents never edit rulesets and never merge past it with a bypass.
 - **References**: [`docs/unattended-execution.md`](docs/unattended-execution.md) ("The unattended tax").
 
 ### Merge an approved PR pinned to the commit that was reviewed
