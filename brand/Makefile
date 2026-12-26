@@ -3,6 +3,7 @@
 
 .SILENT:
 .ONESHELL:
+.SHELLFLAGS := -ec
 .PHONY: \
 	setup_brand_fonts \
 	brand brand_paths brand_avatar brand_wordmark brand_social brand_clean \
