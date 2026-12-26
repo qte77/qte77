@@ -53,7 +53,7 @@ Colors: static info badges (License, Version) are shields.io **`blue`**; dynamic
 CodeQL and Dependabot badges:
 
 - **When**: add a missing one the next time the README changes for another reason. No sweeps that only add badges.
-- **CodeQL**: the workflow-file badge (`actions/workflows/<file>/badge.svg`, with the repo's own CodeQL workflow file name), only where the repo has such a file. The default-setup path (`actions/workflows/github-code-scanning/codeql/badge.svg`) returned 404 when checked on 2026-12-26, and no working badge for default setup is known.
+- **CodeQL**: the workflow-file badge (`actions/workflows/<file>/badge.svg`, with the repo's own CodeQL workflow file name), only where the repo has such a file.
 - **Dependabot**: `actions/workflows/dependabot/dependabot-updates/badge.svg`, linked to `.github/dependabot.yml`, only where that file configures version updates. It showed "passing" when checked on 2026-12-26, but GitHub's status-badge docs describe only the workflow-file form, so this path is not documented and may change.
 - A status badge shows the result of the latest run, not whether the repo has open alerts.
 
