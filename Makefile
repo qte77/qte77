@@ -3,6 +3,7 @@
 
 .SILENT:
 .ONESHELL:
+.SHELLFLAGS := -ec
 .DEFAULT_GOAL := help
 .PHONY: help brand brand_paths brand_avatar brand_wordmark brand_social brand_clean setup_brand_fonts ui_kit
 
