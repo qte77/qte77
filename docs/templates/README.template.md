@@ -16,6 +16,7 @@
      status badges = native color. Left-aligned, consecutive lines, no <p align="center">. Only sanctioned external images. -->
 [![License](https://img.shields.io/badge/license-SPDX-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-X.Y.Z-blue.svg)](CHANGELOG.md)
+[![Dependabot](https://github.com/ORG/REPO/actions/workflows/dependabot/dependabot-updates/badge.svg)](.github/dependabot.yml)
 [![CI](https://github.com/ORG/REPO/actions/workflows/CI.yaml/badge.svg)](https://github.com/ORG/REPO/actions/workflows/CI.yaml)
 
 ## What

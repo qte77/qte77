@@ -28,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `docs/doc-structure.md` §Badges: Dependabot joins the CI/status order after CodeQL, and a new rule says when to add the CodeQL and Dependabot badges (on the next README change, no badge-only sweeps), which path each uses, where each applies, and that a status badge does not show open alerts. `docs/templates/README.template.md` gets the Dependabot line.
 - `docs/doc-structure.md` § Document hierarchy: the canon is now `AGENTS.md` only, with no `CLAUDE.md` copy, symlink or import, plus the caveats from the Claude Code docs (a `CLAUDE.md` on the path wins, version and Bedrock limits, `InstructionsLoaded`, `--add-dir`). `AGENTS.md`, `CONTRIBUTING.md`, its template and `docs/project-workflows.md` no longer say `CLAUDE.md` loads the instructions (#190).
 - `docs/lineage.md` and `assets/images/estate-lineage-{light,dark}.svg` name repos by their full qte77 names (e.g.
   `ralph-loop-cc-tdd-wt-vibe-kanban-template`, `office-forge-orchestrator`, `doc-pipeline-engine`) in the

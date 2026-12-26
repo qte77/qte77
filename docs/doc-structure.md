@@ -46,9 +46,16 @@ Order (left→right), per the SSOT, [paperverse](https://github.com/qte77/paperv
 
 1. **License** — shields.io static, `blue`, links to `LICENSE`; put the SPDX id in the label (`License: Apache-2.0`)
 2. **Version** — shields.io static, `blue`, **linked** to `CHANGELOG.md` (never a bare `![…]`)
-3. **CI / status** — CodeQL, CodeFactor, the primary CI workflow, lint, then any extras
+3. **CI / status** — CodeQL, Dependabot, CodeFactor, the primary CI workflow, lint, then any extras
 
 Colors: static info badges (License, Version) are shields.io **`blue`**; dynamic status badges use the **service's native color** — never hardcode it, the color *is* the signal. Title-case labels. Left-aligned on consecutive lines immediately after the tagline — no `<p align="center">`.
+
+CodeQL and Dependabot badges:
+
+- **When**: add a missing one the next time the README changes for another reason. No sweeps that only add badges.
+- **CodeQL**: the workflow-file badge (`actions/workflows/<file>/badge.svg`, with the repo's own CodeQL workflow file name), only where the repo has such a file. The default-setup path (`actions/workflows/github-code-scanning/codeql/badge.svg`) returned 404 when checked on 2026-12-26, and no working badge for default setup is known.
+- **Dependabot**: `actions/workflows/dependabot/dependabot-updates/badge.svg`, linked to `.github/dependabot.yml`, only where that file configures version updates. It showed "passing" when checked on 2026-12-26, but GitHub's status-badge docs describe only the workflow-file form, so this path is not documented and may change.
+- A status badge shows the result of the latest run, not whether the repo has open alerts.
 
 Profile repos (no version/CI) may carry a License badge only, or omit the badge row.
 
