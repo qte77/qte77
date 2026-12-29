@@ -1,7 +1,36 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "version": "0.1.0",
-  "updated": "2026-04-25",
+  "version": "0.2.0",
+  "updated": "2026-12-29",
   "scope": "qte77 workspace OKRs / strategic goals — humans set these; orchestrators read them. Schema intentionally minimal until first cockpit/dashboard consumer pressure-tests it (see qte77/qte77#67).",
-  "goals": []
+  "goals": [
+    {
+      "id": "G01",
+      "objective": "The operating model produces signal, not paperwork",
+      "key_results": [
+        {
+          "id": "G01-KR1",
+          "kind": "metric",
+          "statement": "At least one KR closes with its outcome recorded, whether achieved or not",
+          "eval": "STATUS.md shows at least 1 other KR as resolved with a recorded outcome",
+          "issue": 0,
+          "status": "open"
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "objective": "Work is validated by external actors",
+      "key_results": [
+        {
+          "id": "G02-KR1",
+          "kind": "metric",
+          "statement": "3 PRs merged into public repos owned by someone else",
+          "eval": "3 links to merged PRs in public repos outside this account, each merged by someone else",
+          "issue": 0,
+          "status": "open"
+        }
+      ]
+    }
+  ]
 }
