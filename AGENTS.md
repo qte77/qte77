@@ -50,6 +50,7 @@ hierarchy > Project patterns > General best practices
 - AGENTS.md rules contradict each other
 - Required information completely missing
 - Actions would significantly change project architecture
+- Critical dependencies unavailable
 
 ## Escalation
 
@@ -66,7 +67,7 @@ run escalates depends on whether someone is there to answer:
 A non-interactive agent never opens issues itself: it reads untrusted input,
 so a model holding an issue-write token can be steered into posting. Prefer a
 safe default and park the decision for the owner; a blocker is the exception.
-The shared runner step is tracked in #218.
+The shared runner step does not exist yet; it is tracked in #218.
 
 ## Task-tracking authority
 
