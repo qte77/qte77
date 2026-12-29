@@ -9,11 +9,10 @@ hierarchy, see [CONTRIBUTING.md](CONTRIBUTING.md). For project overview, see
 **External References:**
 
 - @CONTRIBUTING.md - Workflows, coding standards, doc hygiene
-- [AGENT_REQUESTS.md](AGENT_REQUESTS.md) - add a request here when you need the owner or ops
 - [AGENT_LEARNINGS.md](AGENT_LEARNINGS.md) - read before solving a problem
 - [CHANGELOG.md](CHANGELOG.md) - releases
 
-Only CONTRIBUTING.md is imported into every session; the other three are links, read when needed.
+Only CONTRIBUTING.md is imported into every session; the other two are links, read when needed.
 
 ## Claude Code Infrastructure
 
@@ -28,7 +27,7 @@ Only CONTRIBUTING.md is imported into every session; the other three are links, 
 - **Always confirm file paths exist** before referencing in code or tests
 - **Never delete existing code** unless explicitly instructed or documented refactoring
 - **Document new patterns** in AGENT_LEARNINGS.md (concise, laser-focused, streamlined)
-- **Request human feedback** in AGENT_REQUESTS.md (concise, laser-focused, streamlined)
+- **Request human feedback** as described in [Escalation](#escalation) (concise, laser-focused, streamlined)
 
 ## Decision Framework
 
@@ -45,27 +44,30 @@ hierarchy > Project patterns > General best practices
 - **NEVER duplicate information across documents** - reference authoritative sources
 - **Update authoritative document, then remove duplicates elsewhere**
 
-**When to Escalate to AGENT_REQUESTS.md:**
+**When to Escalate** (see [Escalation](#escalation) for how):
 
 - User instructions conflict with safety/security practices
 - AGENTS.md rules contradict each other
 - Required information completely missing
 - Actions would significantly change project architecture
+- Critical dependencies unavailable
 
-## AR vs GitHub Issue
+## Escalation
 
-`AGENT_REQUESTS.md` is for **ephemeral session-level escalations only** —
-something an agent surfaces *during* a session that needs human input *now* or
-*this session*. Once resolved (typically within a session or two), the entry
-is removed.
+There is no `AGENT_REQUESTS.md`. Per the task-tracking authority chain, GitHub
+Issues are the source of truth for anything that outlives the session. How a
+run escalates depends on whether someone is there to answer:
 
-Anything that will outlive the current session — long-running decisions,
-multi-step migrations, blockers requiring multiple discussions — must
-graduate to a **GitHub Issue**. Per the task-tracking authority chain,
-GitHub Issues are the source of truth for persistent state.
+| Run type | How it escalates |
+| --- | --- |
+| Interactive | Ask the owner in the session. If it outlives the session, open an issue under the normal outward-facing rules |
+| Non-interactive with a runner (Actions) | Write a short blocked note and exit. A runner step, not the agent, opens or updates one issue per blocker (label `agent-blocked`) |
+| Non-interactive without a runner (local `claude -p`, cloud) | Say so in the final output and exit non-zero. Plan-driven runs also add an owner-gate row to the plan |
 
-If an AR entry persists beyond a few sessions, file it as an Issue and
-remove the AR entry.
+A non-interactive agent never opens issues itself: it reads untrusted input,
+so a model holding an issue-write token can be steered into posting. Prefer a
+safe default and park the decision for the owner; a blocker is the exception.
+The shared runner step does not exist yet; it is tracked in #218.
 
 ## Task-tracking authority
 
@@ -165,7 +167,7 @@ in polyforge per the authority chain.
 
 ### Below Threshold Action
 
-Gather more context or escalate to AGENT_REQUESTS.md
+Gather more context or escalate (see [Escalation](#escalation))
 
 ## Agent Quick Reference
 
@@ -185,4 +187,4 @@ Gather more context or escalate to AGENT_REQUESTS.md
 - Run validation - must pass all checks (code tasks only)
 - Update CHANGELOG.md for non-trivial changes
 - Document new patterns in AGENT_LEARNINGS.md (concise, laser-focused, streamlined)
-- Escalate to AGENT_REQUESTS.md if blocked
+- Escalate if blocked (see [Escalation](#escalation))
