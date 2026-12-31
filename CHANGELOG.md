@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `AGENTS.md`: agents never submit AI-written PRs or issues to a repo whose policy bans them;
+  only the owner contributes there, by hand (#146)
 - `goals.json`, `STATUS.md`, `docs/goals.md`: the first two goals, each with one key result and its
   KR issue (#268, #269)
 - `.github/workflows/contact-data.yml`: CI fails when a new commit holds an email address or

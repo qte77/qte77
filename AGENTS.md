@@ -128,6 +128,15 @@ in polyforge per the authority chain.
 
 [polyforge-context-hygiene]: https://github.com/qte77/polyforge-orchestrator/blob/main/docs/context-hygiene.md
 
+## Contributions to outside repos
+
+- **Never submit AI-written PRs or issues to a repo whose policy bans them.** Breaking such a
+  policy can get the whole account banned.
+- **Check the target repo's AI policy first**, before writing anything for it.
+- **Only the owner contributes to repos with such a ban**, by hand.
+
+The target filter itself belongs in [`contributions.json`][contrib].
+
 ## Agent Neutrality Requirements
 
 **ALL AI AGENTS MUST MAINTAIN STRICT NEUTRALITY AND REQUIREMENT-DRIVEN DESIGN:**
