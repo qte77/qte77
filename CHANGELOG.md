@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `AGENTS.md`: agents never submit AI-written PRs or issues to a repo whose policy bans them;
+  only the owner contributes there, by hand (#146)
 - `goals.json`, `STATUS.md`: goals G03 to G06 with their nine KR issues (#272 to #280);
   G04-KR1 (#274) is closed as achieved
 - `goals.json`, `STATUS.md`, `docs/goals.md`: the first two goals, each with one key result and its

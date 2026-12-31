@@ -165,7 +165,6 @@ framed as "phase 1" rather than the complete artifact.
 | `goal_id` on plans | polyforge #79 | — (the link) |
 | Persistence cycle + scrape job | qte77 #94 | cadence · mechanism · compression gate |
 | Authority-chain terminology | qte77 #145 | is "KERNEL = invariant rules/skills, packaged in claude-code-plugins" right? |
-| AI-authorship guardrail | qte77 #146 | hard-never + human-only lane? |
 | Promote principles to `AGENTS.md` | — | once the model exits draft |
 
 ## Glossary — the BBOM is these five conflated
