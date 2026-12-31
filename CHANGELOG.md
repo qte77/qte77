@@ -235,6 +235,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `.claude/settings.json`: names the plugin marketplace `qte77-claude-code-plugins`, the `name` in
+  qte77/claude-code-plugins' `marketplace.json`. The old name `qte77-claude-code-utils` no longer
+  resolves on a fresh machine, so its 3 plugins did not install
 - `Makefile`, `brand/Makefile`: recipes run with `.SHELLFLAGS := -ec`. Under `.ONESHELL` make checked only a recipe's last command, so a failed earlier step could go unnoticed; now the first failing command stops the recipe. No recipe here relied on the old behaviour (#262).
 - `docs/unattended-execution.md`: removed the second copy of the Cloud offload section. #205 and
   #217 both added it on 2026-11-02, so its first 45 lines appeared twice. The first copy and its
