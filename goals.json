@@ -13,7 +13,7 @@
           "kind": "metric",
           "statement": "At least one KR closes with its outcome recorded, whether achieved or not",
           "eval": "STATUS.md shows at least 1 other KR as resolved with a recorded outcome",
-          "issue": 0,
+          "issue": 268,
           "status": "open"
         }
       ]
@@ -27,7 +27,7 @@
           "kind": "metric",
           "statement": "3 PRs merged into public repos owned by someone else",
           "eval": "3 links to merged PRs in public repos outside this account, each merged by someone else",
-          "issue": 0,
+          "issue": 269,
           "status": "open"
         }
       ]

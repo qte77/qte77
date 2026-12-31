@@ -75,6 +75,6 @@ Kept intentionally minimal (see #67) — a documented example, *not* a formal sc
 
 ## Current state
 
-`goals.json` is empty by design until the first goal is authored — shown openly in
-[STATUS.md](../STATUS.md). The rails are dormant-but-ready (like the gate): they light up
-the moment a `goal`-labelled KR Issue exists.
+`goals.json` holds the first two goals, with one KR Issue each (#268, #269).
+[STATUS.md](../STATUS.md) shows their progress. The eval gate now applies to any PR that
+closes one of those issues.
