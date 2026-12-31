@@ -75,6 +75,6 @@ Kept intentionally minimal (see #67) — a documented example, *not* a formal sc
 
 ## Current state
 
-`goals.json` holds the first two goals, with one KR Issue each (#268, #269).
-[STATUS.md](../STATUS.md) shows their progress. The eval gate now applies to any PR that
-closes one of those issues.
+[`goals.json`](../goals.json) holds the goals, with one KR Issue per key result.
+[STATUS.md](../STATUS.md) lists them with their progress. The eval gate applies to any PR
+that closes one of those issues.
