@@ -98,7 +98,7 @@ def render(goals: list) -> str:
                 f"- [{mark}] `{kr.get('id', '?')}` {ref} — {kr.get('statement', '')}{suffix}"
             )
         lines.append("")
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines).rstrip("\n") + "\n"
 
 
 def main() -> int:

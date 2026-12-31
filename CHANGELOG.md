@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `goals.json`, `STATUS.md`, `docs/goals.md`: the first two goals, each with one key result and its
+  KR issue (#268, #269)
 - `.github/workflows/contact-data.yml`: CI fails when a new commit holds an email address or
   phone number, in its author, message or added lines (`*.svg` skipped)
 - `docs/unattended-execution.md`: least-privilege token setup (env-token precedence, Codespace token, fine-grained PAT, CI permissions, per-run GitHub App token); bypass-flag literals removed from `docs/unattended-execution.md` and `AGENT_LEARNINGS.md`.
@@ -235,6 +237,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `scripts/goal_rollup.py`: no extra blank line at the end of `STATUS.md` once goals exist (MD012)
 - `.claude/settings.json`: names the plugin marketplace `qte77-claude-code-plugins`, the `name` in
   qte77/claude-code-plugins' `marketplace.json`. The old name `qte77-claude-code-utils` no longer
   resolves on a fresh machine, so its 3 plugins did not install
