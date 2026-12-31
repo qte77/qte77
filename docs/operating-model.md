@@ -161,7 +161,6 @@ framed as "phase 1" rather than the complete artifact.
 
 | Open item | Tracked in | Decision pending |
 |---|---|---|
-| Seed `goals.json` | qte77 #143 | which 2–3 OKRs |
 | Ship the eval-gate | qte77 #144 | — (the build) |
 | `goal_id` on plans | polyforge #79 | — (the link) |
 | Persistence cycle + scrape job | qte77 #94 | cadence · mechanism · compression gate |

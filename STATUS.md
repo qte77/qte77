@@ -13,3 +13,32 @@
 **0%** — 0/1 KRs achieved  ·  0/1 resolved
 
 - [ ] `G02-KR1` #269 — 3 PRs merged into public repos owned by someone else
+
+## G03 — Know which agent setup and which reviewer are worth paying for
+
+**0%** — 0/2 KRs achieved  ·  0/2 resolved
+
+- [ ] `G03-KR1` #272 — Three agent setups are compared on correct code per dollar
+- [ ] `G03-KR2` #273 — Two reviewers are compared on real mistakes in agent pull requests
+
+## G04 — Our own tools do what they promise
+
+**33%** — 1/3 KRs achieved  ·  1/3 resolved
+
+- [x] `G04-KR1` #274 — pseudonymize-text hides names and spaced IBANs
+- [ ] `G04-KR2` #275 — How long a known-exploited flaw stays urgent is a recorded choice
+- [ ] `G04-KR3` #276 — The 3D part checks are measured against an existing tool
+
+## G05 — Settings load on any machine, with less upkeep
+
+**0%** — 0/2 KRs achieved  ·  0/2 resolved
+
+- [ ] `G05-KR1` #277 — Every enabled qte77 plugin installs on a fresh machine
+- [ ] `G05-KR2` #278 — The Renovate trial is measured on five repos
+
+## G06 — People outside can use what we build
+
+**0%** — 0/2 KRs achieved  ·  0/2 resolved
+
+- [ ] `G06-KR1` #279 — The council tax support guide covers London
+- [ ] `G06-KR2` #280 — The pipetting robot has a published accuracy curve
