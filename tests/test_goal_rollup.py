@@ -88,6 +88,14 @@ class RenderOutcomeTests(unittest.TestCase):
         self.assertIn("outcome unknown", out)
         self.assertNotIn("[x] `G01-KR1`", out)
 
+    def test_output_ends_with_exactly_one_newline(self):
+        goals = [{"id": "G01", "objective": "test objective", "key_results": []}]
+        for case in ([], goals):
+            with self.subTest(goals=len(case)):
+                out = goal_rollup.render(case)
+                self.assertTrue(out.endswith("\n"))
+                self.assertFalse(out.endswith("\n\n"))
+
     def test_issue_state_passes_repo_flag(self):
         with mock.patch.object(goal_rollup.subprocess, "run") as run:
             run.return_value = mock.Mock(stdout="closed\n")
