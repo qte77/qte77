@@ -130,12 +130,20 @@ in polyforge per the authority chain.
 
 ## Contributions to outside repos
 
-- **Never submit AI-written PRs or issues to a repo whose policy bans them.** Breaking such a
-  policy can get the whole account banned.
-- **Check the target repo's AI policy first**, before writing anything for it.
+- **Never submit AI-written PRs, issues, comments or reviews to a repo whose policy bans them.**
+  Breaking such a policy can get the whole account banned.
+- **Check the target repo's AI policy first**, before writing anything for it. Look in CONTRIBUTING,
+  CODE_OF_CONDUCT, the PR and issue templates, the README, the target org's or user's `.github` repo
+  (default community health files), and policy files or folders at the repo root such as `.NO_AI/`,
+  `NO_AI` or `AI_POLICY` ([yt-dlp's `.NO_AI/`][no-ai] is one example).
+- **If the policy is silent, unclear or conditional** (such as disclosure required), treat it as not
+  yet allowed: keep the draft local and send nothing until the owner has read the final text and
+  approved it (see [Escalation](#escalation)).
 - **Only the owner contributes to repos with such a ban**, by hand. Agents write nothing for them.
 
 The target filter itself belongs in [`contributions.json`][contrib].
+
+[no-ai]: https://github.com/yt-dlp/yt-dlp/tree/master/.NO_AI
 
 ## Agent Neutrality Requirements
 

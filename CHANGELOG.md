@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `AGENTS.md`, `docs/project-workflows.md`: where to look for a repo's AI policy, what agents do
+  when it is silent, unclear or conditional, and the ban now names comments and reviews too (#146)
 - `AGENTS.md`: agents never submit AI-written PRs or issues to a repo whose policy bans them;
   only the owner contributes there, by hand (#146)
 - `goals.json`, `STATUS.md`: goals G03 to G06 with their nine KR issues (#272 to #280);
