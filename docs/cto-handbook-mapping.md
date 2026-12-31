@@ -39,8 +39,8 @@ and in GitHub Issues.
   external) reads, for this estate, as *the human operator's role*: set goals,
   approve PRs, steer orchestrators.
 - **OKRs & measuring success.** The handbook's "align with the CEO" and "measure
-  success" chapters map directly onto [`goals.json`](../goals.json) (intentionally
-  a minimal placeholder until a cockpit/dashboard consumer pressure-tests it).
+  success" chapters map directly onto [`goals.json`](../goals.json), with progress
+  in [`STATUS.md`](../STATUS.md).
   This is the strongest, most actionable overlap.
 - **Roadmap.** [`architecture.md`][arch] already carries a Now/Next/Later roadmap;
   the handbook's roadmap guidance (stakeholder-visible, decision-led) is the
