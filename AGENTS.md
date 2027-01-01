@@ -138,7 +138,7 @@ in polyforge per the authority chain.
   `NO_AI` or `AI_POLICY` ([yt-dlp's `.NO_AI/`][no-ai] is one example).
 - **If the policy is silent, unclear or conditional** (such as disclosure required), treat it as not
   yet allowed: keep the draft local and send nothing until the owner has read the final text and
-  approved it (see [Escalation](#escalation)).
+  approved it, with any stated condition met (see [Escalation](#escalation)).
 - **Only the owner contributes to repos with such a ban**, by hand. Agents write nothing for them.
 
 The target filter itself belongs in [`contributions.json`][contrib].
