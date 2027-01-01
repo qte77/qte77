@@ -161,7 +161,6 @@ framed as "phase 1" rather than the complete artifact.
 
 | Open item | Tracked in | Decision pending |
 |---|---|---|
-| Ship the eval-gate | qte77 #144 | — (the build) |
 | `goal_id` on plans | polyforge #79 | — (the link) |
 | Persistence cycle + scrape job | qte77 #94 | cadence · mechanism · compression gate |
 | Authority-chain terminology | qte77 #145 | is "KERNEL = invariant rules/skills, packaged in claude-code-plugins" right? |
