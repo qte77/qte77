@@ -139,6 +139,8 @@ External contributions follow fork-first:
 
 ### Contribution Phases
 
+Before any phase that posts upstream, apply [AGENTS.md: Contributions to outside repos](../AGENTS.md#contributions-to-outside-repos).
+
 **Triage** — explore codebase, assess issue complexity, post analysis comment on upstream.
 
 **Implement** — strict TDD (Red-Green-Refactor), create branch, conventional commits (GPG-signed; see [gpg-signing.md](gpg-signing.md)), PR to upstream.
